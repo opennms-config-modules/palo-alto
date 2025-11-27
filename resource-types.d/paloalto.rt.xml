@@ -1,0 +1,15 @@
+<resource-types>
+    <resourceType name="panVsysId" label="Palo Alto VSYS Label" resourceLabel="${panVsysName}">
+        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
+        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
+            <parameter key="sibling-column-name" value="panVsysName"/>
+        </storageStrategy>
+    </resourceType>
+    <resourceType name="PaloAltoEnvMonStatusIndex" label="PaloAlto Environmental"
+                  resourceLabel="${panentPhysicalName} (index ${index})">
+        <persistenceSelectorStrategy class="org.opennms.netmgt.collectd.PersistRegexSelectorStrategy">
+            <parameter key="match-expression" value="(#panentPhysicalName != null) and (#panentSensorType != null)"/>
+        </persistenceSelectorStrategy>
+        <storageStrategy class="org.opennms.netmgt.collection.support.IndexStorageStrategy"/>
+    </resourceType>
+</resource-types>
